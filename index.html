@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wartungsarbeiten / Przerwa techniczna | mp62.de</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #0f1115;
+            color: #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Tło ze szkicem robotnika budowlanego (SVG) */
+        .bg-sketch {
+            position: fixed;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+            opacity: 0.08;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            background-color: rgba(24, 27, 33, 0.88);
+            backdrop-filter: blur(8px);
+            border: 1px solid #2d333f;
+            border-radius: 16px;
+            max-width: 920px;
+            width: 100%;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+        }
+
+        /* Pasek ostrzegawczy na górze karty */
+        .hazard-bar {
+            height: 8px;
+            width: 100%;
+            background: repeating-linear-gradient(
+                -45deg,
+                #f59e0b,
+                #f59e0b 12px,
+                #181b21 12px,
+                #181b21 24px
+            );
+        }
+
+        .split-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .column {
+            padding: 40px 32px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Linia oddzielająca lewą i prawą stronę */
+        .column-left {
+            border-right: 1px solid #2d333f;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: rgba(245, 158, 11, 0.15);
+            color: #fbbf24;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 0 auto 22px auto;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: #fbbf24;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        h1 {
+            font-size: 1.65rem;
+            margin-bottom: 14px;
+            color: #ffffff;
+        }
+
+        p {
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+        }
+
+        .discord-btn {
+            display: inline-block;
+            background-color: #5865F2;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 20px;
+            border-radius: 8px;
+            transition: background-color 0.2s, transform 0.1s;
+            width: 100%;
+        }
+
+        .discord-btn:hover {
+            background-color: #4752C4;
+            transform: translateY(-1px);
+        }
+
+        .footer {
+            position: relative;
+            z-index: 1;
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #64748b;
+            text-align: center;
+        }
+
+        /* Na telefonach kolumny układają się jedna pod drugą */
+        @media (max-width: 720px) {
+            .split-grid {
+                grid-template-columns: 1fr;
+            }
+            .column-left {
+                border-right: none;
+                border-bottom: 1px solid #2d333f;
+            }
+            .column {
+                padding: 30px 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Szkic robotnika budowlanego w tle -->
+    <svg class="bg-sketch" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Linia podłoża -->
+        <line x1="40" y1="460" x2="760" y2="460" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+        <line x1="100" y1="475" x2="700" y2="475" stroke="#fbbf24" stroke-width="2" stroke-dasharray="12 10"/>
+
+        <!-- Znak / Barierka budowlana po prawej -->
+        <rect x="540" y="310" width="140" height="32" rx="4" stroke="#fbbf24" stroke-width="4"/>
+        <line x1="565" y1="310" x2="545" y2="342" stroke="#fbbf24" stroke-width="4"/>
+        <line x1="600" y1="310" x2="580" y2="342" stroke="#fbbf24" stroke-width="4"/>
+        <line x1="635" y1="310" x2="615" y2="342" stroke="#fbbf24" stroke-width="4"/>
+        <line x1="670" y1="310" x2="650" y2="342" stroke="#fbbf24" stroke-width="4"/>
+        <line x1="560" y1="342" x2="550" y2="460" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+        <line x1="660" y1="342" x2="670" y2="460" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Pachołek drogowy po lewej -->
+        <polygon points="155,365 185,365 205,460 135,460" stroke="#fbbf24" stroke-width="4" stroke-linejoin="round"/>
+        <line x1="125" y1="460" x2="215" y2="460" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+        <line x1="148" y1="400" x2="192" y2="400" stroke="#fbbf24" stroke-width="3"/>
+        <line x1="142" y1="430" x2="198" y2="430" stroke="#fbbf24" stroke-width="3"/>
+
+        <!-- Robotnik w kasku -->
+        <!-- Kask ochronny -->
+        <path d="M350 155 C350 115, 430 115, 430 155 Z" stroke="#fbbf24" stroke-width="5" stroke-linejoin="round"/>
+        <line x1="338" y1="155" x2="442" y2="155" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+        <path d="M390 120 L390 155" stroke="#fbbf24" stroke-width="3"/>
+
+        <!-- Głowa -->
+        <path d="M362 155 C362 195, 418 195, 418 155" stroke="#fbbf24" stroke-width="4"/>
+
+        <!-- Tułów / Kamizelka robocza -->
+        <path d="M340 215 L440 215 L452 330 L328 330 Z" stroke="#fbbf24" stroke-width="5" stroke-linejoin="round"/>
+        <!-- Pasy odblaskowe na kamizelce -->
+        <line x1="334" y1="275" x2="446" y2="275" stroke="#fbbf24" stroke-width="3"/>
+        <line x1="331" y1="305" x2="449" y2="305" stroke="#fbbf24" stroke-width="3"/>
+        <line x1="365" y1="215" x2="365" y2="330" stroke="#fbbf24" stroke-width="3"/>
+        <line x1="415" y1="215" x2="415" y2="330" stroke="#fbbf24" stroke-width="3"/>
+
+        <!-- Nogi -->
+        <path d="M348 330 L345 458 L378 458 L385 365 L395 365 L402 458 L435 458 L432 330" stroke="#fbbf24" stroke-width="5" stroke-linejoin="round"/>
+
+        <!-- Ręce oparte na kilofie / łopacie -->
+        <path d="M340 220 L300 280 L355 310" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M440 220 L480 280 L425 310" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- Łopata -->
+        <line x1="390" y1="240" x2="390" y2="420" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/>
+        <path d="M372 420 L408 420 L404 458 L376 458 Z" stroke="#fbbf24" stroke-width="4" stroke-linejoin="round"/>
+    </svg>
+
+    <div class="container">
+        <div class="hazard-bar"></div>
+        <div class="split-grid">
+            
+            <!-- LEWA STRONA: NIEMIECKI -->
+            <div class="column column-left">
+                <div>
+                    <div class="status-badge">
+                        <span class="dot"></span>
+                        Wartungsarbeiten
+                    </div>
+                    <h1>Vorübergehend offline</h1>
+                    <p>
+                        Der Server ist derzeit aufgrund von Wartungsarbeiten oder Updates vorübergehend abgeschaltet. Wir sind so schnell wie möglich wieder zurück!
+                    </p>
+                </div>
+                <!-- Wklej swój link Discorda w miejsce TWOJ_KOD_ZAPROSZENIA 
+                <a href="https://discord.gg/TWOJ_KOD_ZAPROSZENIA" target="_blank" class="discord-btn">
+                    Tritt unserem Discord bei 
+                </a> -->
+            </div>
+
+            <!-- PRAWA STRONA: POLSKI -->
+            <div class="column column-right">
+                <div>
+                    <div class="status-badge">
+                        <span class="dot"></span>
+                        Prace konserwacyjne
+                    </div>
+                    <h1>Przerwa techniczna</h1>
+                    <p>
+                        Serwer jest obecnie tymczasowo wyłączony w celu przeprowadzenia prac technicznych lub aktualizacji. Wrócimy tak szybko, jak to możliwe!
+                    </p>
+                </div>
+                <!-- Wklej swój link Discorda w miejsce TWOJ_KOD_ZAPROSZENIA 
+                <a href="https://discord.gg/TWOJ_KOD_ZAPROSZENIA" target="_blank" class="discord-btn">
+                    Dołącz na nasz Discord -->
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        mp62.de &bull; Server Status / Status serwera
+    </div>
+
+</body>
+</html>
